@@ -1,7 +1,8 @@
-# large inputs and outputs: archive separately (see README, "Data availability")
-data/neurograms_wu50_cache/
-data/neurograms_wu50_raw/
-data/human/
+# large inputs and outputs (raw neurograms of the three conditions, trained networks): archived separately
+# (see README, "Data and trained networks")
+data/neurograms_wu50_raw/50_CFs_wu_NO_CND/
+data/neurograms_wu50_raw/50_CFs_wu_CND_LS_MS/
+data/neurograms_wu50_raw/50_CFs_wu_CND_all/
 data/_smoke_cache/
 results/autoencoders_coarse_sigma/
 results/autoencoders_fine_sigma/

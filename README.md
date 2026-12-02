@@ -60,16 +60,18 @@ scikit-learn 1.7, XGBoost 3.2. On macOS, `torch` is imported before scikit-learn
 an OpenMP clash. The simulations need the `bez2018a` package (`pip install -e "BEZ2018a_python[project]"`; numpy, scipy,
 numba).
 
-## Data and trained networks (download)
+## Data and trained networks
 
-The neurograms, human data and trained networks are too large for git and are archived on Zenodo:
-**<ZENODO DOI LINK>**. Download the archives and unzip each one **in the repository root**; they unpack into the folders below.
+The repository includes the inputs of every analysis: the mean-rate neurogram cache (`data/neurograms_wu50_cache/`), the
+human data (`data/human/`), the listener folds (`data/folds/`) and the ideal-periphery neurograms
+(`data/neurograms_wu50_raw/50_CFs_wu_ideal_NH/`). The raw simulations of the three conditions, the trained networks and
+the qVCV stimuli are archived on Zenodo: **<ZENODO DOI LINK>**.
+Download the archives and unzip each one **in the repository root**; they unpack into the folders below.
 
 | Archive | Unpacks to | Size | Needed for |
 |---|---|---|---|
-| `cndcc_inputs.zip` | `data/human/`, `data/stimuli/`, `data/neurograms_wu50_cache/` | ≈ 0.2 GB | everything |
 | `cndcc_trained_networks.zip` | `results/autoencoders_coarse_sigma/`, `results/autoencoders_fine_sigma/` | ≈ 0.8 GB | figures without retraining |
-| `cndcc_neurograms_ideal_NH.zip` | `data/neurograms_wu50_raw/50_CFs_wu_ideal_NH/` | ≈ 0.05 GB | Fig 4 |
+| `cndcc_stimuli.zip` | `data/stimuli/` | ≈ 2 MB | Fig 4; simulations |
 | `cndcc_neurograms_CND_all.zip` | `data/neurograms_wu50_raw/50_CFs_wu_CND_all/` | ≈ 3.7 GB | Fig 4; rebuilding the cache |
 | `cndcc_neurograms_CND_LS_MS.zip`, `cndcc_neurograms_NO_CND.zip` | `data/neurograms_wu50_raw/50_CFs_wu_<condition>/` | ≈ 4 GB each | rebuilding the cache |
 
@@ -78,9 +80,10 @@ cd an-manifold-speech-in-noise
 for f in ~/Downloads/cndcc_*.zip; do unzip -q "$f"; done
 ```
 
-Every figure and table can be reproduced without retraining from `cndcc_inputs.zip`, `cndcc_trained_networks.zip`,
-`cndcc_neurograms_ideal_NH.zip` and `cndcc_neurograms_CND_all.zip` (Fig 4 reads the listeners' ages and fiber loss from
-the CND_all files). The NO_CND and CND_LS_MS archives are only needed to rebuild the neurogram cache.
+The networks can be retrained from the repository alone (notebooks 01, 02 and 04). Every figure and table except Fig 4 can
+be reproduced from the repository and `cndcc_trained_networks.zip`; Fig 4 also needs `cndcc_stimuli.zip` and
+`cndcc_neurograms_CND_all.zip` (it reads the listeners' ages and fiber loss from the CND_all files). The NO_CND and
+CND_LS_MS archives are only needed to rebuild the neurogram cache.
 
 ## Reproducing the paper
 
@@ -93,7 +96,7 @@ jupyter nbconvert --to notebook --execute --inplace notebooks/03_paper_figures.i
 
 Every step, from the simulations to the figures:
 
-0. **Simulations** (optional; the neurograms are in the Zenodo archives, `data/neurograms_wu50_raw/`): `BEZ2018a_python/o2/run_task_wu.py`,
+0. **Simulations** (optional; the raw neurograms are in the Zenodo archives, `data/neurograms_wu50_raw/`): `BEZ2018a_python/o2/run_task_wu.py`,
    one task per listener × token (1,880 tasks, about 1 min each with 8 processes, or a Slurm array). Then
    `python scripts/build_neurogram_cache.py --overwrite` rebuilds the mean-rate cache in `data/neurograms_wu50_cache/`.
 1. `notebooks/01_train_autoencoders_coarse_sigma.ipynb` — 4 σ × 5 folds.
@@ -164,7 +167,7 @@ text 5–7 pt, panel labels 8 pt bold lowercase, 183 mm wide and at most 170 mm 
 
 ## Data availability and sharing
 
-The data and trained networks (about 13 GB with the raw neurograms) are excluded from version control by `.gitignore` and
+The neurogram cache and human data are in this repository; the raw neurograms and trained networks (about 13 GB) are
 archived on Zenodo (see "Data and trained networks"). The raw behavioral data (qVCV consonant-confusion measurements and
 participant demographics), collected at Boys Town National Research Hospital, are publicly available at
 https://doi.org/10.5281/zenodo.23090549 (Neely, 2026).
