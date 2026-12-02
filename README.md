@@ -71,7 +71,7 @@ Download the archives and unzip each one **in the repository root**; they unpack
 | Archive | Unpacks to | Size | Needed for |
 |---|---|---|---|
 | `cndcc_trained_networks.zip` | `results/autoencoders_coarse_sigma/`, `results/autoencoders_fine_sigma/` | ≈ 0.8 GB | figures without retraining |
-| `cndcc_stimuli.zip` | `data/stimuli/` | ≈ 2 MB | Fig 4; simulations |
+| `cndcc_stimuli.zip` | `data/stimuli/`, `BEZ2018a_python/o2/data/stimuli/` (noise-padded tokens of the simulations) | ≈ 6 MB | Fig 4; simulations |
 | `cndcc_neurograms_CND_all.zip` | `data/neurograms_wu50_raw/50_CFs_wu_CND_all/` | ≈ 3.7 GB | Fig 4; rebuilding the cache |
 | `cndcc_neurograms_CND_LS_MS.zip`, `cndcc_neurograms_NO_CND.zip` | `data/neurograms_wu50_raw/50_CFs_wu_<condition>/` | ≈ 4 GB each | rebuilding the cache |
 
@@ -160,6 +160,8 @@ text 5–7 pt, panel labels 8 pt bold lowercase, 183 mm wide and at most 170 mm 
 
 ## Not included
 
+* The 20 qVCV tokens (`data/stimuli/`, `BEZ2018a_python/o2/data/stimuli/`) are Boys Town National Research Hospital test
+  materials and are not redistributed here (see "Data and trained networks").
 * `assets/ear_illustration.jpeg` (Fig 4a) and `fonts/*.ttf` (Helvetica) are not redistributed. Without the fonts,
   matplotlib falls back to its default font; Fig 4 needs an image at `assets/ear_illustration.jpeg`.
 * The networks of the architecture search (Supplementary Table 1) are not shipped, only their training logs

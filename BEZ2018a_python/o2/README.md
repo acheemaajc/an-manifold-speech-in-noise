@@ -34,7 +34,7 @@ subset of NO_CND, and all three are written from one simulation. The ideal liste
 |---|---|
 | `make_inputs.py` | Builds `data/subjects/` and `data/stimuli/` from the project folder (already run; it also writes the flat 100- and 600-fiber populations of an earlier design, which the paper does not use) |
 | `data/subjects/subjects_qvcv.csv` | 94 listeners: spreadsheet row, ID, age, audiogram (0.25–8 kHz), PTA |
-| `data/stimuli/` | the 20 qVCV tokens |
+| `data/stimuli/` | the 20 qVCV tokens (not included in the repository; from `cndcc_stimuli.zip`, see the top-level README) |
 | `make_wu_inputs.py` | Builds `data/wu/` (already run): the 50-CF fiber population and healthy fiber counts |
 | `data/wu/ANpopulation_wu50.mat`, `data/wu/fiber_counts_healthy_50.csv` | fiber parameters and healthy LS/MS/HS counts per CF |
 | `run_task_wu.py` | one task: listener × token, all three conditions; skips finished files; `--check` lists incomplete tasks |

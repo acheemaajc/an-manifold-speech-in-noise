@@ -16,6 +16,8 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 data/stimuli/
+BEZ2018a_python/o2/data/stimuli/
+data/*.zip
 assets/ear_illustration.jpeg
 
 # manuscript drafts (not part of the code release)
