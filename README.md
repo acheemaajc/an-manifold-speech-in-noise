@@ -1,7 +1,7 @@
 # Modeling Speech-in-Noise Performance Using an Auditory Nerve Manifold
 
-Code and results for the paper *Modeling Speech-in-Noise Performance Using an Auditory Nerve Manifold*
-(Cheema, Maison and Puria; npj Acoustics, under review): auditory-nerve simulations of 94 listeners, a shared autoencoder of the simulated
+Code and results for the paper *Modeling Speech-in-Noise Performance Using an Auditory-Nerve Manifold*
+(Cheema, Maison and Puria; [bioRxiv preprint](https://doi.org/10.64898/2026.11.26.769579), under review at npj Acoustics): auditory-nerve simulations of 94 listeners, a shared autoencoder of the simulated
 neurograms, a decision-noise read-out of consonant identity, and every figure and table of the manuscript.
 
 Auditory-nerve responses to the 20 tokens of the quick vowel–consonant–vowel test (qVCV, in noise) were simulated for
@@ -174,10 +174,24 @@ https://doi.org/10.5281/zenodo.23090549 (Neely, 2026).
 
 ## Citation and license
 
-If you use this code, please cite the paper:
+If you use this code, please cite the paper (preprint; under review at *npj Acoustics*):
 
-> Cheema, A. J., Maison, S., and Puria, S. Modeling speech-in-noise performance using an auditory nerve manifold.
-> *npj Acoustics* (under review).
+> Cheema, A. J., Maison, S., and Puria, S. (2026). Modeling speech-in-noise performance using an auditory-nerve manifold.
+> *bioRxiv* 2026.11.26.769579. https://doi.org/10.64898/2026.11.26.769579
+
+```bibtex
+@article {Cheema2026.11.26.769579,
+	author = {Cheema, Ahsan Jamal and Maison, St{\'e}phane and Puria, Sunil},
+	title = {Modeling Speech-in-Noise Performance Using an Auditory-Nerve Manifold},
+	elocation-id = {2026.11.26.769579},
+	year = {2026},
+	doi = {10.64898/2026.11.26.769579},
+	publisher = {Cold Spring Harbor Laboratory},
+	URL = {https://www.biorxiv.org/content/early/2026/11/27/2026.11.26.769579},
+	eprint = {https://www.biorxiv.org/content/early/2026/11/27/2026.11.26.769579.full.pdf},
+	journal = {bioRxiv}
+}
+```
 
 The code in `src/`, `scripts/` and `notebooks/` is released under the MIT License (see `LICENSE`). The BEZ2018a model
 is by Bruce, Erfani and Zilany (2018); `BEZ2018a_python/` is a Python port of their MATLAB/C code, and
