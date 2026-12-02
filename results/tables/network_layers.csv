@@ -1,0 +1,24 @@
+step,block,operation,output_shape,parameters
+0,Input,"Mean-rate neurogram, zero-padded",1×64×192,0
+1,Encoder,"Conv2d, 1→32 channels, kernel 4×4, stride 2, padding 1",32×32×96,544
+2,Encoder,Batch normalization (2-D),32×32×96,64
+3,Encoder,Sigmoid,32×32×96,0
+4,Encoder,"Conv2d, 32→64 channels, kernel 4×4, stride 2, padding 1",64×16×48,32832
+5,Encoder,Batch normalization (2-D),64×16×48,128
+6,Encoder,Sigmoid,64×16×48,0
+7,Encoder,"Conv2d, 64→128 channels, kernel 4×4, stride 2, padding 1",128×8×24,131200
+8,Encoder,Batch normalization (2-D),128×8×24,256
+9,Encoder,Sigmoid,128×8×24,0
+10,Encoder,Flatten,24576,0
+11,Bottleneck,"Linear, 24576→16",16,393232
+12,Bottleneck,"Batch normalization (1-D), no learnable scale or shift",16,0
+13,Decoder,"Linear, 16→24576",24576,417792
+14,Decoder,Reshape,128×8×24,0
+15,Decoder,"ConvTranspose2d, 128→64 channels, kernel 4×4, stride 2, padding 1",64×16×48,131136
+16,Decoder,Batch normalization (2-D),64×16×48,128
+17,Decoder,Sigmoid,64×16×48,0
+18,Decoder,"ConvTranspose2d, 64→32 channels, kernel 4×4, stride 2, padding 1",32×32×96,32800
+19,Decoder,Batch normalization (2-D),32×32×96,64
+20,Decoder,Sigmoid,32×32×96,0
+21,Decoder,"ConvTranspose2d, 32→1 channels, kernel 4×4, stride 2, padding 1",1×64×192,513
+22,Decoder,Sigmoid,1×64×192,0

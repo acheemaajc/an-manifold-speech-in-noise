@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.nbi
+*.nbc
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.DS_Store
+._*
+examples/figures/
+*.mat
+!src/bez2018a/data/**/*.mat
+!tests/reference/*.mat
+!o2/data/**/*.mat
+o2/logs/
