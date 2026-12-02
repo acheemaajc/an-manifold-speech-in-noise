@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "Code for: Modeling Speech-in-Noise Performance Using an Auditory-Nerve Manifold"
+type: software
+license: MIT
+repository-code: "https://github.com/acheemaajc/an-manifold-speech-in-noise"
+authors:
+  - family-names: Cheema
+    given-names: Ahsan Jamal
+  - family-names: Maison
+    given-names: Stéphane
+  - family-names: Puria
+    given-names: Sunil
+preferred-citation:
+  type: article
+  title: "Modeling Speech-in-Noise Performance Using an Auditory-Nerve Manifold"
+  authors:
+    - family-names: Cheema
+      given-names: Ahsan Jamal
+    - family-names: Maison
+      given-names: Stéphane
+    - family-names: Puria
+      given-names: Sunil
+  journal: bioRxiv
+  publisher:
+    name: Cold Spring Harbor Laboratory
+  year: 2026
+  doi: "10.64898/2026.11.26.769579"
+  url: "https://www.biorxiv.org/content/early/2026/11/27/2026.11.26.769579"
+  identifiers:
+    - type: other
+      value: "2026.11.26.769579"
+      description: bioRxiv elocation ID
