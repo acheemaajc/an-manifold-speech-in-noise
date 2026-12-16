@@ -176,7 +176,7 @@ https://doi.org/10.5281/zenodo.23090549 (Neely, 2026).
 
 ## Citation and license
 
-If you use this code, please cite the paper (preprint; under review at *npj Acoustics*):
+If you use this code, please cite the paper (preprint; under review):
 
 > Cheema, A. J., Maison, S., and Puria, S. (2026). Modeling speech-in-noise performance using an auditory-nerve manifold.
 > *bioRxiv* 2026.11.26.769579. https://doi.org/10.64898/2026.11.26.769579
