@@ -137,35 +137,6 @@ text 5–7 pt, panel labels 8 pt bold lowercase, 183 mm wide and at most 170 mm 
 | `FigA11_within_class_distances` | Suppl. 15: within- and between-consonant distances of the code, without and with decision noise |
 | `FigA12_within_class_distances_per_consonant` | Suppl. 16: the same per presented consonant, with accuracy and most frequent confusions |
 
-## Protocol summary
-
-* **Simulations:** Python port of the BEZ2018a auditory-periphery model; 50 CFs (125 Hz–16 kHz); 29,998 fibers
-  distributed along the cochlea after Wu et al. (2019), LS:MS:HS = 24:24:52; each listener's audiogram fitted as OHC/IHC
-  loss; age-scaled fiber loss of 0.67 %/year (CF ≤ 1 kHz) and 0.83 %/year (CF ≥ 1.4 kHz); mean-rate neurograms
-  (187 time bins), fiber types summed.
-* **Autoencoder** (`a05`): 3 convolutional stages (32-64-128 channels, kernel 4, stride 2, batch norm, sigmoid) → linear
-  → 16-d code → batch norm without learnable parameters (unit variance per dimension); decoder mirrors the encoder.
-  Input: neurograms divided by the maximum over the fold's training listeners, clipped at 1.5, zero-padded to 64 × 192.
-  Loss: MSE on the 50 × 187 data region; Adam (1e-3, batch 64, ≤ 200 epochs), early stopping on the clean
-  reconstruction error of inner-validation listeners (15 % of the training listeners, PTA-stratified, patience 12).
-  During training, Gaussian noise of SD σ is added to the code before the decoder.
-* **Read-out:** classifiers (fixed settings: LR C = 1; RF 50 trees; SVM RBF C = 1, γ = scale; XGBoost 150 trees,
-  learning rate 0.05, depth 6) are trained on 5 noisy copies (z + σε) of every training token with the true consonant
-  labels; every held-out token receives fresh noise draws. Per-listener confusion matrices sum 10 refits on
-  listener-bootstrap resamples of the training listeners × 2 draws per token (400 decisions per listener and classifier),
-  and the three seeds where available.
-* **Evaluation:** per-listener accuracy (MAE, r, ρ, R² about the identity line), pooled and individual confusion matrices
-  (Jensen–Shannon divergence of the error pattern), with Friedman, Wilcoxon signed-rank, sign-flip permutation and
-  listener-bootstrap tests (Holm), and two controls (random codes, listener shuffle).
-
-## Not included
-
-* The 20 qVCV tokens (`data/stimuli/`, `BEZ2018a_python/o2/data/stimuli/`) are Boys Town National Research Hospital test
-  materials and are not redistributed here (see "Data and trained networks").
-* `assets/ear_illustration.jpeg` (Fig 4a) and `fonts/*.ttf` (Helvetica) are not redistributed. Without the fonts,
-  matplotlib falls back to its default font; Fig 4 needs an image at `assets/ear_illustration.jpeg`.
-* The networks of the architecture search (Supplementary Table 1) are not shipped, only their training logs
-  (`results/architecture_search_shared/`); notebook 04 retrains them (about 45 networks).
 
 ## Data availability and sharing
 
